@@ -91,11 +91,18 @@ E5_INNER_RATES = (0.10, 0.415 ** 2, 0.30)  # fixed calendar variance rates nu_0 
 # ----------------------------------------------------------------------------
 # Exp 6: variance-mesh dynamic programming (Theorem 5.2)
 # ----------------------------------------------------------------------------
-E6_MESH_EXPONENTS = (1, 2, 3, 4)  # mesh Delta = B / 2^m, m values (paper uses a generic mesh; not specified)
-E6_SPEED_LEVELS = 4  # number of speed intervals in the nu-grid [alpha, beta] (numerical, not in the paper)
-E6_X_STEP_FACTOR = 0.5  # x-grid spacing as a multiple of sqrt(Delta) (numerical)
-E6_X_HALF_WIDTH = 6.0  # x-grid half width in units of sqrt(B) (numerical)
-E6_EPS_MARGINS = (0.0,)  # tested widening of quote boxes (see exp6)
+E6_MESH_EXPONENTS_PAPER = (3, 4, 5, 6, 7, 8, 9, 10)  # mesh Delta = B/2^m, date-coupon convergence study (Theorem 5.2, Step 4)
+E6_MESH_EXPONENTS_RUN = (3, 4, 5, 6, 7, 8, 9)  # executed exponents of the date coupon (m = 10 only with --full)
+E6_DIGITAL_EXPONENTS_PAPER = (3, 4, 5, 6, 7, 8)  # exponents of the digital-coupon recursion with the x-grid
+E6_DIGITAL_EXPONENTS_RUN = (3, 4, 5, 6)  # executed exponents of the digital coupon (cost grows about 3x per exponent)
+E6_SPEED_LEVELS = 9  # speeds {alpha + l*ell/(L-1)} in the sup over nu (numerical; the paper takes sup over [alpha, beta])
+E6_DIGITAL_SPEED_LEVELS = 5  # speed levels for the digital coupon (numerical; not specified in the paper)
+E6_X_STEP_FACTOR = 0.5  # x-grid spacing as a multiple of sqrt(Delta) (numerical; not specified in the paper)
+E6_X_HALF_WIDTH = 6.0  # x-grid half width in units of sqrt(B) (numerical; not specified in the paper)
+E6_REF_HALF_WIDTH = 0.05  # half width of the swap-reference band in the interior-condition study (not specified in the paper)
+E6_SPEED_STUDY_LEVELS = (3, 5, 9, 17)  # speed-grid sizes of the sensitivity check (numerical)
+E6_SPEED_STUDY_EXPONENT = 6  # mesh exponent of the speed-grid sensitivity check
+E6_INFEASIBLE_REF = 3.0  # impossible exact mark E Z_1 = 3 used to test an empty grid class
 
 # ----------------------------------------------------------------------------
 # Exp 7: discrete monitoring (Section 6, Example 6.1)
