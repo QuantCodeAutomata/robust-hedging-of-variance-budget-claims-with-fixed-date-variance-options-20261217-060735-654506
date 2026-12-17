@@ -146,6 +146,8 @@ compare (consistent with the paper's remark that daily monitoring is not covered
 ## Deviations from the paper
 
 - Data: the paper's quotes (Carr et al. 2011, via Table 1) are used as printed; no market-data download is performed.
+  A live check of the market-data API found no SPX option contracts or option bars for February 2009 and the SPX index
+  series is not entitled, so the 2009 variance quotes could not be rebuilt from market data.
   The historical fixing calendars are unavailable, so, as in the paper, quotes are applied to continuously monitored variance.
 - Synthetic parameters for Exp 1 and Exp 2 (B, alpha, beta, strikes, number of competitor laws, Monte Carlo sizes) are not
   specified in the paper; values are in `src/config.py`.
