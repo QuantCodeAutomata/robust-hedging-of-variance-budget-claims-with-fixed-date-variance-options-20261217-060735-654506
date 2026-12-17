@@ -1,0 +1,16 @@
+metric,value,paper,verdict
+weight_1,0.04926824290881339,0.04926824,reproduced
+weight_2,0.12865438009916205,0.12865438,reproduced
+weight_3,0.11890129790913001,0.1189013,reproduced
+weight_4,0.6127122565335622,0.61271226,reproduced
+weight_5,0.09046382254933234,0.09046382,reproduced
+weights_sum_one,1.0,1.0,reproduced
+positive,1.0,1.0,reproduced
+strict_cube,1.0,1.0,reproduced
+all_paths_admissible,1.0,1.0,reproduced
+mixture_matches_central_vector,1.0,1.0,reproduced
+cube_margin_row_1,0.004395019158813392,,n/a (must be > 0)
+cube_margin_row_2,0.09541034704795186,,n/a (must be > 0)
+cube_margin_row_3,0.08565726485791982,,n/a (must be > 0)
+cube_margin_row_4,0.6028170057806863,,n/a (must be > 0)
+cube_margin_row_5,0.035695348046456424,,n/a (must be > 0)

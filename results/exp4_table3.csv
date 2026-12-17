@@ -1,0 +1,36 @@
+scenario,metric,value,paper,verdict
+no instruments,p_min,0.0,0.0,reproduced
+no instruments,p_max,1.0,1.0,reproduced
+no instruments,price_lower,0.125,0.125,reproduced
+no instruments,price_upper,0.375,0.375,reproduced
+swap references only,p_min,0.0,,n/a
+swap references only,p_max,0.912194234693878,,n/a
+swap references only,price_lower,0.125,0.125,reproduced
+swap references only,price_upper,0.37467720244160463,0.37468,reproduced
+straddle spreads only,p_min,0.0,0.0,reproduced
+straddle spreads only,p_max,0.7905937715848637,0.79059,reproduced
+straddle spreads only,price_lower,0.125,0.125,reproduced
+straddle spreads only,price_upper,0.3708456176544216,0.37085,reproduced
+near reference and straddle,p_min,0.5572946225582112,0.55729,reproduced
+near reference and straddle,p_max,0.7629271357184435,0.76293,reproduced
+near reference and straddle,price_lower,0.1876283410305903,0.18763,reproduced
+near reference and straddle,price_upper,0.3690646821897977,0.36906,reproduced
+both tenors,p_min,0.5572946225582113,0.55729,reproduced
+both tenors,p_max,0.7629271357184434,0.76293,reproduced
+both tenors,price_lower,0.18762834103059034,0.18763,reproduced
+both tenors,price_upper,0.3690646821897977,0.36906,reproduced
+far reference and straddle,p_min,0.0,,n/a
+far reference and straddle,p_max,1.0,,n/a
+far reference and straddle,price_lower,0.125,0.125,reproduced
+far reference and straddle,price_upper,0.375,0.375,reproduced
+"vol [15%, 80%]",p_min,0.0,0.0,reproduced
+"vol [15%, 80%]",p_max,0.8324719881702733,0.83247,reproduced
+"vol [15%, 80%]",price_lower,0.125,0.125,reproduced
+"vol [15%, 80%]",price_upper,0.37473276532935623,0.37473,reproduced
+"vol [20%, 65%]",p_min,0.7066168764650128,0.70662,reproduced
+"vol [20%, 65%]",p_max,0.7084671431333445,0.70847,reproduced
+"vol [20%, 65%]",price_lower,0.23942912601667135,0.23943,reproduced
+"vol [20%, 65%]",price_upper,0.3640741359492399,0.36407,reproduced
+"vol [22%, 65%]",infeasible,1.0,1.0,reproduced
+"vol [22%, 65%]",chord_bound_22_65,0.7020805463714826,0.70208,reproduced
+"vol [22%, 65%]",observed_near_bid,0.708433734939759,0.70843,reproduced

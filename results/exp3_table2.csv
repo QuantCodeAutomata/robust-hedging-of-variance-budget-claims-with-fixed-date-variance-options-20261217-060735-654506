@@ -1,0 +1,19 @@
+metric,value,paper,verdict,set,claim
+lower,0.14285714285714288,0.14286,reproduced,no quotes,R
+upper,1.7499999999999998,1.75,reproduced,no quotes,R
+lower,0.0,0.0,reproduced,no quotes,(R-.75)^+
+upper,0.9999999999999998,1.0,reproduced,no quotes,(R-.75)^+
+lower,0.0,0.0,reproduced,no quotes,ramp
+upper,1.0000000000000009,1.0,reproduced,no quotes,ramp
+lower,0.14285714285714285,0.14286,reproduced,swap references,R
+upper,1.2777678571428561,1.27777,reproduced,swap references,R
+lower,0.0,0.0,reproduced,swap references,(R-.75)^+
+upper,0.7061666666666659,0.70617,reproduced,swap references,(R-.75)^+
+lower,0.14289569099378893,0.1429,reproduced,swap references,ramp
+upper,1.0000000000000009,1.0,reproduced,swap references,ramp
+lower,0.2934281133719379,0.29343,reproduced,references and straddles,R
+upper,1.1126277295918363,1.11263,reproduced,references and straddles,R
+lower,0.0,0.0,reproduced,references and straddles,(R-.75)^+
+upper,0.5021743240688218,0.50217,reproduced,references and straddles,(R-.75)^+
+lower,0.19197545433089466,0.19198,reproduced,references and straddles,ramp
+upper,1.000000000000001,1.0,reproduced,references and straddles,ramp

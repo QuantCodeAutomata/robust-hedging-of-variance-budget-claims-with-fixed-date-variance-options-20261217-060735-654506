@@ -1,0 +1,8 @@
+metric,value,paper,verdict
+lower_slope_pp_per_pp_halfwidth,2.8218856667120504,2.822,reproduced
+upper_slope_pp_per_pp_halfwidth,0.3346436689688659,0.335,reproduced
+halved_spreads_price_lower,0.21088653319571204,0.21089,reproduced
+halved_spreads_price_upper,0.3686812906743395,0.36868,reproduced
+vol20_65_full_spreads_feasible,1.0,1.0,reproduced
+vol20_65_halved_spreads_feasible,0.0,0.0,reproduced
+narrowing_percent,27.425463536317054,27.43,reproduced

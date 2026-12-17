@@ -1,0 +1,9 @@
+metric,value,paper,verdict
+continuous_lower,0.18762834103059034,0.18763,reproduced
+continuous_upper,0.3690646821897977,0.36906,reproduced
+sampled_calibrated_limit_lower,0.18762834103059034,0.18763,reproduced
+sampled_calibrated_limit_upper,0.3690646821897977,0.36906,reproduced
+fine_grid_sampled_hedging_lower,0.125,0.125,reproduced
+fine_grid_sampled_hedging_upper,0.375,0.375,reproduced
+limiting_excess_seller,0.00593531781020229,,n/a
+limiting_excess_buyer,0.06262834103059034,,n/a
