@@ -1,0 +1,9 @@
+part,fixings,metric,value,paper,verdict
+A,219,e1_over_kappa_T1,0.12680043339653815,0.1268,reproduced
+A,,e2_over_kappa_T1,0.39869017815841756,0.39869,reproduced
+A,471,e1_over_kappa_T2,0.13995205153501578,0.13995,reproduced
+A,,e2_over_kappa_T2,0.3445995465524979,0.3446,reproduced
+A,,enlarged_box_p_max,0.9387792419778861,0.93878,reproduced
+A,,enlarged_box_p_min,0.0,0.0,reproduced
+A,,enlarged_box_price_lower,0.125,0.125,reproduced
+A,,enlarged_box_price_upper,0.37489043860142546,0.3749,reproduced
