@@ -27,7 +27,7 @@ formula evaluated exactly (the paper reports no decimals for these synthetic cas
 | Value lies between m/2 and m/2 + D/8 | holds | | reproduced |
 | Timer call, 2 and 3 dates, K=.8/1/1.2, unrestricted and long-only | max abs error 8.2e-4 vs Black-Scholes (QuantLib `BlackCalculator`, variance B) | | reproduced |
 | Long-only price of decreasing coupon h_bar | .945000 | .945 | reproduced |
-| Recursion (3.6) vs split LP (Prop. 3.1), 4 cases | max abs difference 7.9e-9 | | reproduced |
+| Recursion (3.6) vs split LP (Prop. 3.1), 4 cases | max abs difference 9.9e-9 | | reproduced |
 
 Grid errors are first order in the x-spacing; the values above use a Richardson
 extrapolation of spacings 0.1 and 0.05.
@@ -39,7 +39,7 @@ extrapolation of spacings 0.1 and 0.05.
 | KS distance of R* occupation-time law vs arcsine CDF (200k paths, 1000 steps) | .0068 | 0 | reproduced |
 | E[R* 1{W_B>=0}] (Monte Carlo, s.e. .0015) | .6231 | m/2 + D/8 = .625 | reproduced |
 | Exact premium integral | .125000 | D/8 = .125 | reproduced |
-| Loss bound (4.9), 40 random competitor laws | holds for all, slack > 0 | | reproduced |
+| Loss bound (4.9), 40 random competitor laws | holds for all 40 (smallest slack .0489) | | reproduced |
 | Thm 4.4 mean duration of R*, q = .3/.5/.7 | .7995 / 1.0000 / 1.2003 | .8 / 1.0 / 1.2 | reproduced |
 | Thm 4.4 boundary-rule mismatches | 0 | 0 | reproduced |
 | Example 4.1 formula (4.8), delta/D = .001 | .005024 | .005024 | reproduced |
@@ -97,7 +97,7 @@ Executed with `python -m exp.exp6 --full` (mesh exponents m = 3..10 for the dura
 digital coupon). No numerical example is reported in the paper; references are the exact LP values of
 Section 5 (R in [.293428, 1.112628] for the two-quote February market).
 
-- Sandwich (5.5): holds at all 16 meshes (exact-reference and reference-band studies).
+- Sandwich (5.5): holds at all 16 meshes (exact-reference and reference-band studies). The left-hand lower bound V_Delta(Q^eps) - e_0 is negative for m <= 4, so the sandwich is informative on the lower side only from m = 5.
 - Lower-side error V - V_Delta decreases from 1.13e-3 (m = 3) to 8.6e-5 (m = 10); fitted order in Delta .53
   (`exp6_convergence_orders.csv`). The upper side is exact on the duration coupon (error ~1e-16).
   The error is monotone nonincreasing but the fitted rate is about one half, not the linear rate stated for
@@ -107,7 +107,7 @@ Section 5 (R in [.293428, 1.112628] for the two-quote February market).
 - Digital coupon h = r 1{x>=0}: grid sup .691056, .702262, .707413, .709760, .711003, .711610 and
   inf .095686, .092131, .090289, .089372, .088905, .088669 for m = 3..8; monotone convergence, all inside
   the bracket of Exp 5 (.0727-.1261 / .6079-.7512).
-- Empty grid class (impossible exact mark) is reported infeasible. Speed-grid sensitivity (3 to 17 levels) changes the lower value by < 6e-4.
+- Empty grid class (impossible exact mark) is reported infeasible. Speed-grid sensitivity at m = 6: 3 levels shift the lower value by 6.0e-4; 5, 9 and 17 levels give identical values (.293954 vs reference .293428), so the remaining lower-side error is not due to the speed grid.
 Verdicts: sandwich reproduced; convergence rate partially reproduced; interleaved convergence reproduced.
 
 ## Exp 7 - Discrete monitoring (Prop. 6.1, Example 6.1, (6.9); `exp7_part_a.csv`, `exp7_part_a_montecarlo.csv`, `exp7_part_b.csv`, `exp7_part_c.csv`)
@@ -146,8 +146,8 @@ compare (consistent with the paper's remark that daily monitoring is not covered
 ## Deviations from the paper
 
 - Data: the paper's quotes (Carr et al. 2011, via Table 1) are used as printed; no market-data download is performed.
-  A live check of the market-data API found no SPX option contracts or option bars for February 2009 and the SPX index
-  series is not entitled, so the 2009 variance quotes could not be rebuilt from market data.
+  A live check of the market-data API for SPX option data returned empty results and a NOT_AUTHORIZED error (the account is not
+  entitled), so the 2009 variance quotes could not be rebuilt from market data.
   The historical fixing calendars are unavailable, so, as in the paper, quotes are applied to continuously monitored variance.
 - Synthetic parameters for Exp 1 and Exp 2 (B, alpha, beta, strikes, number of competitor laws, Monte Carlo sizes) are not
   specified in the paper; values are in `src/config.py`.
