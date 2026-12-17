@@ -1,0 +1,13 @@
+metric,value,paper,verdict,group
+A_buyer_lower end_n128,0.17928650444876074,0.17928,reproduced,three-date enclosure
+A_buyer_upper end_n128,0.18176581438280393,0.18177,reproduced,three-date enclosure
+A_seller_lower end_n128,0.36993727043441377,0.36993,reproduced,three-date enclosure
+A_seller_upper end_n128,0.3732286658157632,0.37323,reproduced,three-date enclosure
+A_buyer_disjoint_from_two_date,1.0,1.0,reproduced,three-date enclosure
+A_seller_disjoint_from_two_date,1.0,1.0,reproduced,three-date enclosure
+A_interval_wider_than_two_date,1.0,1.0,reproduced,three-date enclosure
+B_inf_outer,0.07273774257790458,0.07273,reproduced,full-interval bracket
+B_inf_inner,0.12608112957060788,0.12609,reproduced,full-interval bracket
+B_sup_inner,0.6079081139964256,0.6079,reproduced,full-interval bracket
+B_sup_outer,0.7512089115046521,0.75121,reproduced,full-interval bracket
+B_ordering_outer<=inner,1.0,1.0,reproduced,full-interval bracket

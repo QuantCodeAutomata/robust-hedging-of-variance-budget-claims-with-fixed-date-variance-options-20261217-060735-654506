@@ -81,14 +81,17 @@ def payoff_vectors(z: np.ndarray, kappas: Sequence[float]) -> np.ndarray:
     return np.hstack([Z, np.abs(Z - 1.0)])
 
 
-def _knot_rows(market: Market, r_position: int) -> list:
+def _knot_rows(market: Market, r_position: int, origin: Optional[tuple] = None) -> list:
     """Rows (a, b) with a . x <= b for x = (r, z_1..z_m) from rate inequalities (5.9).
 
     Knots in chronological order are (0,0), (T_j, z_j) and (r, B), with r placed after
-    `r_position` of the tenors."""
+    `r_position` of the tenors. An optional `origin` (t_0, a_0) adds the known knot reached
+    before the continuation (Appendix C.3 feasible policies)."""
     m = len(market.tenors)
     nvar = 1 + m
     knots = [(("c", 0.0), np.zeros(nvar), 0.0)]  # (time, value-coefficients, constant)
+    if origin is not None:
+        knots.append((("c", origin[0]), np.zeros(nvar), origin[1]))
     for j in range(m):
         if j == r_position:
             knots.append((("r",), np.zeros(nvar), market.B))
@@ -136,13 +139,14 @@ def _vertices(A: np.ndarray, b: np.ndarray) -> np.ndarray:
     return arr[np.sort(unique)]
 
 
-def cell_vertices(market: Market, r_lo: float, r_hi: float) -> np.ndarray:
+def cell_vertices(market: Market, r_lo: float, r_hi: float,
+                  origin: Optional[tuple] = None) -> np.ndarray:
     """Vertices (r, z_1..z_m) of the polytope of knots for r in [r_lo, r_hi], subdivided at
     the payoff faces z_j = kappa_j (Proposition 5.1). The piece must not straddle a tenor."""
     m = len(market.tenors)
     mid = 0.5 * (r_lo + r_hi)
     position = sum(1 for T in market.tenors if T <= mid)
-    base = _knot_rows(market, position)
+    base = _knot_rows(market, position, origin)
     out = []
     for signs in np.ndindex(*(2,) * m):
         rows = list(base)
@@ -164,11 +168,17 @@ def cell_vertices(market: Market, r_lo: float, r_hi: float) -> np.ndarray:
     return np.vstack(out) if out else np.zeros((0, 1 + m))
 
 
-def duration_vertices(market: Market, extra_breaks: Sequence[float] = ()) -> np.ndarray:
-    """Union of cell vertices over the whole maturity interval I (Proposition 5.1)."""
-    lo, hi = market.maturity_interval
+def duration_vertices(market: Market, extra_breaks: Sequence[float] = (),
+                      origin: Optional[tuple] = None) -> np.ndarray:
+    """Union of cell vertices over the whole maturity interval I (Proposition 5.1); with an
+    `origin` (t_0, a_0) the interval of reachable maturities is shifted accordingly."""
+    if origin is None:
+        lo, hi = market.maturity_interval
+    else:
+        lo = origin[0] + (market.B - origin[1]) / market.nu_plus
+        hi = origin[0] + (market.B - origin[1]) / market.nu_minus
     breaks = sorted({lo, hi, *[x for x in (*market.tenors, *extra_breaks) if lo < x < hi]})
-    return np.vstack([cell_vertices(market, a, b) for a, b in zip(breaks[:-1], breaks[1:])])
+    return np.vstack([cell_vertices(market, a, b, origin) for a, b in zip(breaks[:-1], breaks[1:])])
 
 
 def date_vertices(market: Market, dates: Sequence[float]) -> tuple:
