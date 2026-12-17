@@ -13,6 +13,6 @@ limiting_upper_expectation_formula,1.0,,reproduced,0.018,1.0,0.0,
 excess_at_eta_.003,0.4,0.4,reproduced,,,,
 cost_at_eta_.003,0.6,0.6,reproduced,,,,
 cost_at_eta_.015,0.9999999999999999,1.0,reproduced,,,,
-point_quote_condition_q_minus_e2_gt_(B-k)+d_n,-0.022337307799711298,,reproduced,,,,504
-point_quote_condition_q_minus_e2_gt_(B-k)+d_n,0.00046680100416136155,,reproduced,,,,1008
+point_quote_condition_q_minus_e2_minus_(B-k)_minus_d_n,-0.022337307799711298,,n/a,,,,504
+point_quote_condition_q_minus_e2_minus_(B-k)_minus_d_n,0.00046680100416136155,1.0,reproduced,,,,1008
 smallest_multiple_of_504_satisfying_point_condition,1008.0,1008.0,reproduced,,,,
