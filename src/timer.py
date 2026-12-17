@@ -9,6 +9,8 @@ import cvxpy as cp
 import numpy as np
 from scipy.optimize import minimize
 
+from src import config as cfg
+
 
 def deadline_lattice(B: Fr, alpha: Fr, beta: Fr, dates: Sequence[Fr]) -> tuple:
     """Exact s_ij = B - (r_j - r_i)/ell and c_ij = r_i - alpha (B - s_ij) for i <= j ((3.4)); (s_ii, c_ii) = (B, r_i)."""
@@ -122,3 +124,19 @@ def measure_split_value(h: Sequence[np.ndarray], p: Sequence[float], s: dict, x:
     problem.solve(solver=cp.CLARABEL)
     assert problem.status == "optimal", problem.status
     return float(problem.value), [np.asarray(l.value if hasattr(l, "value") else l, float) for l in leaves]
+
+
+def recursion_price(make_h: Callable, dates: Sequence[float], p: Sequence[float], B: float, alpha: float,
+                    beta: float, long_only: bool = False) -> float:
+    """Seller price of the endpoint payoff make_h(r, x) by recursion (3.5)-(3.6) on two x-grid steps, with first-order
+    Richardson extrapolation 2 v(fine) - v(coarse) (jump payoffs converge at first order in the grid step)."""
+    s, _ = deadline_lattice(Fr(B), Fr(alpha), Fr(beta), [Fr(d) for d in dates])
+    sf = {k: float(v) for k, v in s.items()}
+    vals = []
+    for step in cfg.E1_RICHARDSON_STEPS:
+        x = make_grid(cfg.E1_GRID_HALF_WIDTH, step)
+        h = [make_h(r, x) for r in dates]
+        if long_only:
+            h = [increasing_majorant(hi) for hi in h]
+        vals.append(seller_price(h, p, sf, x)[0])
+    return 2.0 * vals[1] - vals[0] if cfg.E1_RICHARDSON else vals[1]

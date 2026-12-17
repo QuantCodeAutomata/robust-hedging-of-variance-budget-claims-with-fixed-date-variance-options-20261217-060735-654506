@@ -45,9 +45,11 @@ RAMP_KNOTS = (0.7, 0.8)  # ramp f(r) = ((.8-r)^+ - (.7-r)^+)/.1 kink dates in ye
 E1_B = 1.0  # variance budget of the synthetic validation market (not specified in the paper)
 E1_ALPHA = 0.5  # lower clock speed bound alpha (not specified in the paper)
 E1_BETA = 1.5  # upper clock speed bound beta (not specified in the paper)
-E1_GRID_HALF_WIDTH = 8.0  # x-grid half width in Brownian units (numerical truncation, not in the paper)
-E1_GRID_STEP = 0.02  # x-grid spacing (numerical, not in the paper)
-E1_SPACINGS = (0.1, 0.2, 0.3, 0.45)  # two-date maturity spacings b = r_+ - r_- tested (not in the paper)
+E1_GRID_HALF_WIDTH = 7.0  # x-grid half width in Brownian units (numerical truncation, not in the paper)
+E1_RICHARDSON_STEPS = (0.1, 0.05)  # coarse and fine x-grid spacings used for first-order extrapolation (numerical, not in the paper)
+E1_RICHARDSON = True  # extrapolate 2 v(fine) - v(coarse) because jump payoffs converge at first order (numerical)
+E1_BUDGETS = (1.0, 0.5)  # variance budgets B of the validation runs (not in the paper)
+E1_SPACING_FRACTIONS = (0.2, 0.5, 0.8)  # b/D of the two-date spacings (not in the paper); b = D gives s = 0
 E1_LP_GRID_HALF_WIDTH = 5.0  # x-grid half width of the measure-split LP (numerical)
 E1_LP_GRID_STEP = 0.1  # x-grid spacing of the measure-split LP (numerical)
 E1_BS_STRIKES = (0.8, 1.0, 1.2)  # timer-call strikes K for Corollary 2.1 check (not in the paper)
@@ -67,6 +69,7 @@ E2_GH_ORDER = 80  # Gauss-Hermite order for P_{B-u} psi (not in the paper)
 E2_QUANTILES = (0.3, 0.5, 0.7)  # mean-duration fractions q for Theorem 4.4 (not in the paper)
 E2_STRIKE = 0.3  # digital strike K for the moving-boundary rule (not in the paper)
 E2_LIP_T = 1.0  # date-Lipschitz constant L_t of h = r Phi(x/sqrt(B)) is sup Phi = 1 (Section 4.2)
+E2_GRID_CELLS = (4, 8, 16, 32)  # number of calendar-grid cells D/Delta for the rounding bound (4.4) (not in the paper)
 
 # ----------------------------------------------------------------------------
 # Exp 3/4/5/8: calibration of the February market
